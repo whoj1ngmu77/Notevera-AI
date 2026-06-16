@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: notevera-ai-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:///./notevera.db
+      - key: PYTHON_VERSION
+        value: 3.13.3
